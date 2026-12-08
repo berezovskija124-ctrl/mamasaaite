@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KosmaLee.Beauty</title>
-<meta name="claude:search" content="Сайт студии красоты в Калининграде с 3D-сценой: на столе мастера лежат ножницы, машинка, кисти и краска; при прокрутке кисть-сметка припудривает логотип, и он ненадолго светится. Есть услуги и цены, подбор услуги, работы до и после, единый раздел записи и контактов с телефоном, Telegram и WhatsApp. Содержимое берётся из файла данных, который владелец правит в отдельной админ-панели.">
+<meta name="claude:search" content="Сайт студии красоты в Калининграде с 3D-сценой: на столе мастера лежат ножницы, машинка, кисти и краска; при прокрутке кисть-сметка припудривает логотип, и он ненадолго светится. Есть услуги и цены, подбор услуги, работы до и после, раздел записи и контактов с телефоном, Telegram, WhatsApp, графиком работы и адресом. Содержимое берётся из файла данных, который владелец правит в отдельной админ-панели.">
 <meta name="description" content="Студия красоты KosmaLee.Beauty в Калининграде: женские и мужские стрижки, окрашивание волос, AirTouch, контуринг, тотал блонд, рельефное окрашивание.">
+<link rel="icon" type="image/png" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-180.png"><meta name="theme-color" content="#efebef">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -26,7 +27,8 @@ h2{font-size:clamp(32px,3.8vw,46px)}img{max-width:100%;display:block}
 .btn-d{background:var(--btn);color:var(--btnInk)}.btn-d:hover{opacity:.88}.btn-l:hover{background:var(--band)}
 .chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:inherit;font:600 15px 'Manrope',sans-serif;cursor:pointer;white-space:nowrap}.chip:hover{border-color:var(--mute)}.chip[aria-pressed=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:50px;width:100%}textarea{min-height:96px;resize:vertical}label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:0 0 6px}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.note{font-size:13px;color:var(--mute)}.scroll{overflow-x:auto}.scroll a{flex:none}.nowrap{white-space:nowrap}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.note{font-size:13px;color:var(--mute)}.scroll{overflow-x:auto}.scroll a{flex:none}.scroll,.days,.strip{scrollbar-width:none}.scroll::-webkit-scrollbar,.days::-webkit-scrollbar,.strip::-webkit-scrollbar{display:none}
+@media(max-width:600px){.band{padding-block:48px}.btn{padding:0 20px}}.nowrap{white-space:nowrap}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -35,17 +37,22 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 <style>
 .top{position:fixed;inset:0 0 auto;z-index:30;background:color-mix(in srgb,var(--band) 70%,transparent);backdrop-filter:blur(10px);transition:background .3s,box-shadow .3s}
 .top.solid{background:color-mix(in srgb,var(--bg) 94%,transparent);box-shadow:0 1px 0 var(--line)}
-.top .in{display:flex;align-items:center;gap:20px;min-height:68px;padding-inline:max(5vw,16px);max-width:1320px;margin:0 auto}
+.top .in{display:flex;align-items:center;gap:20px;min-height:68px;padding-inline:clamp(16px,4vw,48px);max-width:1440px;margin:0 auto}
 .logo{font:400 22px/1 'Tenor Sans',sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}.logo span{color:var(--gold)}
 .nav{display:flex;gap:2px;margin-left:auto}.nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px;white-space:nowrap}.nav a:hover{color:var(--ink);background:var(--band)}
 .tel{color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}.top .btn{min-height:44px;padding:0 20px}
-@media(max-width:1100px){.tel{display:none}}
-@media(max-width:860px){.top .in{flex-wrap:wrap;gap:4px 12px;padding-bottom:6px}.top .btn{margin-left:auto}.nav{order:3;width:100%;margin:0 -10px}html{scroll-padding-top:116px}}
+.menu-btn{display:none}
+@media(max-width:1320px){.tel{display:none}}
+@media(max-width:1100px){.top .in{position:relative;min-height:60px;gap:10px}.menu-btn{display:inline-flex;margin-left:auto;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 15px 'Manrope',sans-serif;cursor:pointer}
+ .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;padding:6px max(5vw,16px) 14px;background:var(--bg);box-shadow:0 24px 40px #0002;border-top:1px solid var(--line)}.top.open .nav{display:flex}
+ .nav a{padding:14px 4px;border-radius:0;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink)}.nav a:hover{background:transparent}html{scroll-padding-top:70px}}
+@media(max-width:480px){.top .btn{display:none}.logo{font-size:20px}}
 </style>
 <header class="top" id="top">
   <div class="in">
     <a class="logo" href="#hero" data-brand>KosmaLee<span>.Beauty</span></a>
-    <nav class="nav scroll" aria-label="Разделы"><a href="#services">Услуги и цены</a><a href="#consult">Подбор</a><a href="#works">Работы</a><a href="#how">Как проходит визит</a><a href="#booking">Запись и контакты</a></nav>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav">Меню</button>
+    <nav class="nav scroll" id="nav" aria-label="Разделы"><a href="#services">Услуги и цены</a><a href="#consult">Подбор</a><a href="#works">Работы</a><a href="#how">Как проходит визит</a><a href="#booking">Запись и контакты</a></nav>
     <a class="tel" data-tel href="tel:+79212605828">+7 (921) 260-58-28</a>
     <a class="btn btn-d" href="#booking">Записаться</a>
   </div>
@@ -58,11 +65,15 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--band) 78%,transparent) 0%,transparent 48%),linear-gradient(0deg,var(--band) 0%,transparent 22%)}
 .hero-ui{position:absolute;z-index:2;left:max(6vw,16px);bottom:clamp(96px,15vh,170px);max-width:min(780px,90vw)}
 .kicker{margin:0 0 10px;font-weight:700;color:var(--gold);font-size:16px}
-.title{position:relative;font-size:clamp(50px,8.6vw,136px);line-height:.95;letter-spacing:-.02em}.title .acc{color:var(--gold)}
-.title.glow{animation:glow 1.9s ease-out}
-@keyframes glow{0%{text-shadow:0 0 0 transparent;filter:brightness(1)}30%{text-shadow:0 0 14px color-mix(in srgb,var(--gold) 85%,transparent),0 0 40px color-mix(in srgb,var(--gold) 55%,transparent);filter:brightness(1.12)}100%{text-shadow:0 0 0 transparent;filter:brightness(1)}}
+.title{position:relative;font-size:clamp(50px,8.6vw,136px);line-height:.95;letter-spacing:-.02em}
+.title [data-n],.title [data-a]{--x:-60%;background:linear-gradient(100deg,var(--c) 0%,var(--c) calc(var(--x) - 16%),var(--sh) var(--x),var(--c) calc(var(--x) + 16%),var(--c) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.title [data-n]{--c:var(--ink);--sh:light-dark(#c9a46a,#fff3d6)}.title [data-a]{--c:var(--gold);--sh:light-dark(#fff1d0,#fffaf0)}
+.title.glow{animation:glow 2s ease-in-out}
+@keyframes glow{0%{filter:none}35%{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--gold) 70%,transparent)) drop-shadow(0 0 28px color-mix(in srgb,var(--gold) 40%,transparent)) brightness(1.06)}100%{filter:none}}
 .dust{position:absolute;inset:0;pointer-events:none}
 .dust i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fffaf0 0%,color-mix(in srgb,var(--gold) 75%,transparent) 55%,transparent 72%);opacity:0;animation:fall var(--d) ease-out forwards}
+.dust b{position:absolute;width:var(--z);height:var(--z);margin:calc(var(--z)*-.5) 0 0 calc(var(--z)*-.5);border-radius:50%;background:radial-gradient(circle,rgba(255,250,242,.85) 0%,color-mix(in srgb,var(--gold) 42%,rgba(255,246,232,.5)) 38%,transparent 70%);filter:blur(1.5px);opacity:0;animation:puff 1.9s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes puff{0%{opacity:0;transform:scale(.3)}16%{opacity:.75}55%{opacity:.4}100%{opacity:0;transform:scale(1.8) translateY(8%)}}
 @keyframes fall{0%{opacity:0;transform:translate(0,-24px)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
 .sub{font-size:clamp(17px,1.35vw,19px);max-width:40ch;margin:18px 0 0;color:var(--ink)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
@@ -71,7 +82,8 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .hint{margin-left:auto;display:flex;align-items:center;gap:10px}.hint i{display:block;width:2px;height:22px;background:linear-gradient(var(--gold),transparent);animation:hint 1.6s infinite}
 @keyframes hint{0%{transform:translateY(-4px);opacity:0}40%{opacity:1}100%{transform:translateY(8px);opacity:0}}
 .loader{position:absolute;z-index:2;right:max(4vw,16px);top:92px;font-size:13px;color:var(--mute);transition:opacity .8s}.loader.done,.nogl .loader{opacity:0}
-@media(max-width:700px){.hero{height:190vh}.hero-ui{top:132px;bottom:auto}.title .acc{display:block}.hint{display:none}.stage::after{background:linear-gradient(180deg,color-mix(in srgb,var(--band) 85%,transparent) 0%,transparent 48%),linear-gradient(0deg,var(--band) 0%,transparent 18%)}}
+@media(max-width:860px){.hero-meta{display:none}}
+@media(max-width:700px){.hero{height:150vh}.hero-ui{top:86px;bottom:auto}.title .acc{display:block}.hint{display:none}.stage::after{background:linear-gradient(180deg,color-mix(in srgb,var(--band) 85%,transparent) 0%,transparent 48%),linear-gradient(0deg,var(--band) 0%,transparent 18%)}}
 </style>
 <section class="hero" id="hero" aria-label="Студия красоты">
   <div class="stage">
@@ -93,11 +105,12 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,40px);margin-top:36px;align-items:start}
 .svc{background:var(--card);border-radius:10px;padding:clamp(20px,2.4vw,32px)}
 .svc h3{font-size:26px;margin-bottom:6px}.svc .for{color:var(--mute);margin:0 0 6px;font-size:16px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 16px;padding:16px 0;border-top:1px solid var(--line);align-items:center}.svc .for+.row,.sub-h+.row{border-top:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px 0;border-top:1px solid var(--line);align-items:center}.svc .for+.row,.sub-h+.row{border-top:0}
 .row h4{margin:0;font:600 18px/1.35 'Manrope',sans-serif}.row .pr{font:400 20px/1.2 'Tenor Sans',sans-serif;color:var(--gold);white-space:nowrap;text-align:right}
 .row p{grid-column:1/-1;margin:0;color:var(--mute);font-size:15.5px;line-height:1.55}
 .add{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;transition:transform .2s,background .2s}
 .add:hover{border-color:var(--ink)}.add[aria-pressed=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn);transform:rotate(45deg)}
+@media(max-width:520px){.svc{padding:18px}.row{grid-template-columns:minmax(0,1fr)}.row .pr{text-align:left;font-size:18px}}
 .sub-h{margin:18px 0 4px;font:700 14px 'Manrope',sans-serif;color:var(--gold);border-top:1px solid var(--line);padding-top:14px}
 </style>
 <section class="band services" id="services">
@@ -119,6 +132,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .opt:hover{border-color:var(--gold);background:var(--band)}.opt:focus-visible{outline:2px solid var(--gold)}
 .qnav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
 .link{all:unset;cursor:pointer;color:var(--mute);font-weight:600;padding:10px 2px}.link:hover{color:var(--ink)}.link:focus-visible{outline:2px solid var(--gold)}
+.howbook{margin-top:26px;padding:20px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.howbook b{flex-basis:100%;font:400 22px 'Tenor Sans',sans-serif}.howbook span{flex-basis:100%;color:var(--mute);margin-bottom:8px}.tel2{color:var(--ink);font-weight:700;white-space:nowrap}
 .why{color:var(--mute);margin:0 0 18px}.urg{display:inline-block;border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;margin:0 0 14px}
 .rlist{border-top:1px solid var(--line)}.rlist div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.rlist b{font:400 19px 'Tenor Sans',sans-serif;color:var(--gold);white-space:nowrap}
 @media(max-width:860px){#consult .cols{grid-template-columns:minmax(0,1fr)}}
@@ -127,8 +141,8 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
   <div class="wrap cols">
     <div>
       <h2>Не знаете, какую услугу выбрать?</h2>
-      <p class="lead">Ответьте на один-два вопроса — подскажем, с чего начать и сколько это стоит. Окончательно технику и оттенок мастер подберёт на консультации.</p>
-      <p style="margin:22px 0 0">Или позвоните: <a data-tel href="tel:+79212605828" style="color:var(--ink);font-weight:700" class="nowrap">+7 (921) 260-58-28</a></p>
+      <p class="lead">Ответьте на один-два вопроса — подскажем, какая услуга подойдёт и сколько она примерно стоит. Окончательно технику и оттенок мастер подберёт на консультации.</p>
+      <div class="howbook"><b>Записаться — по телефону</b><span>Онлайн-записи нет: позвоните, мастер ответит на вопросы и подберёт время.</span><a class="btn btn-d" data-telhref href="tel:+79212605828">Позвонить и записаться</a><a class="tel2" data-tel href="tel:+79212605828">+7 (921) 260-58-28</a></div>
     </div>
     <div class="qz" id="qz" aria-live="polite"></div>
   </div>
@@ -137,6 +151,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 <style>
 .works{background:var(--band)}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(10px,1.4vw,18px);margin-top:32px}
+.swipe{display:none;margin:10px 0 0}@media(max-width:600px){.swipe{display:block}}
 .strip figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:8px;background:var(--bg)}
 .strip img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 .strip figcaption{position:absolute;left:12px;bottom:12px;background:rgba(20,18,20,.72);color:#fff;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px}
@@ -151,7 +166,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 <section class="band works" id="works">
   <div class="wrap">
     <h2>Работы мастера</h2><p class="lead" id="worksLead"></p>
-    <div class="strip" id="strip"></div>
+    <div class="strip" id="strip"></div><p class="note swipe">Листайте фото →</p>
     <div class="ba" id="ba"></div>
   </div>
 </section>
@@ -177,7 +192,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 
 <style>
 #booking{background:var(--btn);color:var(--btnInk)}
-#booking .cols{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+#booking .cols{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:'a c' 'b c';gap:0 clamp(28px,5vw,72px);align-items:start}.s1{grid-area:a}.s2{grid-area:b}#booking .card{grid-area:c}
 #booking h2{color:var(--btnInk)}#booking .lead{color:color-mix(in srgb,var(--btnInk) 72%,transparent)}
 .bigtel{display:inline-block;margin:22px 0 4px;font:400 clamp(30px,3.4vw,42px)/1.1 'Tenor Sans',sans-serif;color:var(--btnInk);text-decoration:none;white-space:nowrap}.bigtel:hover{color:var(--gold)}
 .msgr{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
@@ -188,24 +203,26 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .mapcard{margin-top:24px;border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--btnInk) 8%,transparent);padding:16px}.mapcard svg{width:100%;height:auto;border-radius:6px}
 .card{background:var(--bg);color:var(--ink);border-radius:14px;padding:clamp(22px,3.4vw,40px);border-top:3px solid var(--gold);box-shadow:0 30px 70px #0004}
 .card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px}.card .hd b{font:400 26px 'Tenor Sans',sans-serif}.card .hd span{color:var(--mute);font-size:14px}
-.fs{border:0;margin:0 0 22px;padding:0}.fs legend{font:700 16px 'Manrope',sans-serif;margin-bottom:12px;padding:0}
-.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}.seg{display:flex;flex-wrap:wrap;gap:8px}
-.picked{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.pk{display:inline-flex;align-items:center;gap:6px;background:var(--btn);color:var(--btnInk);border-radius:999px;padding:6px 6px 6px 14px;font-size:14px;font-weight:600}
-.pk button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font-size:18px}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.days .chip{flex:none;flex-direction:column;justify-content:center;min-height:62px;padding:6px 14px;line-height:1.15;scroll-snap-align:start}.days small{font-size:12px;opacity:.7;font-weight:500}
-.err{color:#c0392b;font-size:15px;font-weight:600;margin:8px 0 0;min-height:1px}
-.msg{white-space:pre-wrap;background:var(--band);border-radius:12px;padding:18px;font-size:15.5px;line-height:1.6;margin:0 0 18px}
-@media(max-width:900px){#booking .cols{grid-template-columns:minmax(0,1fr)}}@media(max-width:420px){.cl{grid-template-columns:minmax(0,1fr);gap:2px}}
+.sr{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}.sr b{font:400 22px 'Tenor Sans',sans-serif;white-space:nowrap}.sr.today{font-weight:700}.sr i{font-style:normal;font-size:12px;font-weight:700;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:1px 8px;margin-left:10px;vertical-align:2px}.sr b.off,.snow.off{color:light-dark(#c0392b,#ff8a7a)}
+.snow{margin:0 0 6px;font-weight:700;color:var(--mute)}.snow.on{color:light-dark(#2e7d4f,#7ddc84)}.snow.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:8px;vertical-align:1px}
+.sempty{color:var(--mute);margin:0;font-size:17px}.sempty a{color:var(--ink);font-weight:700;white-space:nowrap}
+@media(max-width:900px){#booking .cols{grid-template-columns:minmax(0,1fr);grid-template-areas:'a' 'c' 'b';gap:28px}.s2 .info{margin-top:0}}@media(max-width:420px){.cl{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 <section class="band" id="booking">
   <div class="wrap cols">
-    <div class="side">
+    <div class="side s1">
       <h2>Запись и контакты</h2>
       <p class="lead" id="bookNote"></p>
       <a class="bigtel" data-tel href="tel:+79212605828">+7 (921) 260-58-28</a>
       <div class="msgr" id="msgr"></div>
+      </div>
+    <div class="card" id="schedCard">
+      <div class="hd"><b>График работы</b><span data-brandtext>KosmaLee.Beauty</span></div>
+      <div id="sched"></div>
+      <a class="btn btn-d" data-telhref href="tel:+79212605828" style="margin-top:20px">Позвонить и записаться</a>
+    </div>
+    <div class="side s2">
       <div class="info">
-        <div class="cl" id="hoursRow" hidden><span>График</span><div class="hours" id="hours"></div></div>
         <div class="cl"><span>Адрес</span><b id="addrFull">Калининград, ул. Альданская, 36</b></div>
       </div>
       <div class="mapcard">
@@ -221,25 +238,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
         <div class="msgr" style="margin-top:12px"><a class="btn btn-l" id="mapLink" href="https://yandex.ru/maps/-/CXDwaI20" target="_blank" rel="noopener">Открыть в Яндекс Картах</a></div>
       </div>
     </div>
-    <form class="card" id="bk" novalidate>
-      <div class="hd"><b>Карточка записи</b><span data-brandtext>KosmaLee.Beauty</span></div>
-      <div id="bkForm">
-        <fieldset class="fs"><legend>Услуги</legend><div class="picked" id="bPicked"></div><label for="bAdd">Добавить услугу</label><select id="bAdd"></select></fieldset>
-        <fieldset class="fs"><legend>Длина волос</legend><div class="seg" id="bLen"><button type="button" class="chip" data-v="короткие" aria-pressed="false">Короткие</button><button type="button" class="chip" data-v="средние" aria-pressed="false">Средние</button><button type="button" class="chip" data-v="длинные" aria-pressed="false">Длинные</button></div></fieldset>
-        <fieldset class="fs"><legend>Когда удобно</legend>
-          <div class="days" id="bDays" role="group" aria-label="День"></div>
-          <div class="seg" id="bPart" style="margin-top:12px"><button type="button" class="chip" data-v="утром" aria-pressed="false">Утром</button><button type="button" class="chip" data-v="днём" aria-pressed="false">Днём</button><button type="button" class="chip" data-v="вечером" aria-pressed="false">Вечером</button></div>
-        </fieldset>
-        <fieldset class="fs"><legend>Контакты</legend>
-          <div class="row2"><div><label for="bName">Имя</label><input id="bName" autocomplete="name"></div><div><label for="bPhone">Телефон</label><input id="bPhone" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></div></div>
-          <label for="bNote" style="margin-top:14px">Комментарий</label><textarea id="bNote" placeholder="Например: хочу светлее, но без резкой границы у корней"></textarea>
-        </fieldset>
-        <p class="err" id="bErr" role="alert"></p>
-        <button class="btn btn-d" type="submit">Собрать сообщение</button>
-        <p class="note" style="margin:12px 0 0">Карточка соберёт текст записи — отправите его мастеру в мессенджер. Время подтверждает мастер.</p>
-      </div>
-      <div id="bkDone" hidden></div>
-    </form>
+
   </div>
 </section>
 
@@ -249,6 +248,8 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .foot .in{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}.foot a{color:var(--ink)}
 .bar{position:fixed;z-index:25;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:var(--btn);color:var(--btnInk);border-radius:999px;padding:6px 6px 6px 22px;box-shadow:0 20px 50px #0004;max-width:calc(100vw - 24px)}
 .bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:15px}.bar .btn{min-height:44px;background:var(--btnInk);color:var(--btn);border-color:var(--btnInk)}
+.mbar{display:none}
+@media(max-width:860px){.bar{display:none!important}.mbar{display:flex;position:fixed;z-index:26;left:0;right:0;bottom:0;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);transition:transform .25s}.mbar .btn{flex:1;min-height:48px;padding:0 12px}.mbar.hide{transform:translateY(110%)}.toast{top:76px}}
 .toast{position:fixed;z-index:40;left:50%;top:84px;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:var(--btn);color:var(--btnInk);padding:12px 22px;border-radius:999px;font-weight:700;transition:.3s;max-width:calc(100vw - 32px);text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <footer class="foot">
@@ -257,105 +258,75 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
     <div><a data-tel href="tel:+79212605828">+7 (921) 260-58-28</a> · © 2026</div>
   </div>
 </footer>
-<div class="bar" id="bar" hidden><span id="barTxt"></span><a class="btn" href="#booking">К записи</a></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<nav class="mbar" id="mbar" aria-label="Быстрые действия"><a class="btn btn-d" data-telhref href="tel:+79212605828">Позвонить</a><a class="btn btn-l" href="#booking">График и адрес</a></nav>
 
-<script type="application/json" id="defaults">{"studio":{"name":"KosmaLee","nameAccent":".Beauty","kicker":"Студия красоты · Калининград","tagline":"Женские и мужские стрижки, окрашивание и сложные техники: AirTouch, контуринг, тотал блонд, рельефное окрашивание.","city":"Калининград","address":"ул. Альданская, 36","phone":"+7 (921) 260-58-28","whatsapp":"79212605828","telegram":"https://t.me/+79212605828","mapUrl":"https://yandex.ru/maps/-/CXDwaI20","bookingNote":"Запись по телефону или в мессенджерах. Позвоните или напишите — мастер подберёт удобное время.","schedule":[]},"servicesNote":"Цены указаны «от»: итоговая стоимость зависит от длины и густоты волос. Нажмите «+», чтобы добавить услугу в запись.","services":[{"title":"Стрижки","subtitle":"Для женщин и мужчин","items":[{"id":"c1","name":"Женская стрижка","price":"от 800 ₽","desc":"Стрижка под форму лица и тип волос: обновить длину, освежить концы или полностью сменить образ.","group":""},{"id":"c2","name":"Мужская стрижка","price":"от 700 ₽","desc":"Классические и современные мужские стрижки, аккуратный контур и форма, которую легко уложить дома.","group":""}]},{"title":"Окрашивание","subtitle":"От освежения цвета до полного перехода в блонд","items":[{"id":"x1","name":"Консультация по цвету","price":"по записи","desc":"Мастер посмотрит волосы, подберёт технику и оттенок и назовёт итоговую цену.","group":""},{"id":"k1","name":"Окрашивание волос","price":"по записи","desc":"Окрашивание в один тон, обновление цвета и закрашивание корней. Стоимость назовём при записи по длине и густоте волос.","group":""},{"id":"k2","name":"AirTouch","price":"от 3 500 ₽","desc":"Мягкий переход от естественных корней к светлой длине без резкой границы.","group":"Сложное окрашивание — от 3 500 ₽"},{"id":"k3","name":"Контуринг","price":"от 3 500 ₽","desc":"Светлые пряди у лица, которые освежают образ и подчёркивают черты.","group":"Сложное окрашивание — от 3 500 ₽"},{"id":"k4","name":"Тотал блонд","price":"от 3 500 ₽","desc":"Полное осветление до ровного светлого блонда с тонированием в нужный оттенок.","group":"Сложное окрашивание — от 3 500 ₽"},{"id":"k5","name":"Рельефное окрашивание","price":"от 3 500 ₽","desc":"Сочетание светлых и тёмных прядей, которое даёт глубину цвета и визуальный объём.","group":"Сложное окрашивание — от 3 500 ₽"}]}],"consult":{"question":"Что хотите изменить?","options":[{"label":"Обновить стрижку или сменить форму","result":"","followup":{"question":"Для кого стрижка?","options":[{"label":"Женская","result":"cutw"},{"label":"Мужская","result":"cutm"}]}},{"label":"Освежить цвет или закрасить корни","result":"tone","followup":null},{"label":"Стать светлее, но естественно, без резкой границы","result":"air","followup":null},{"label":"Освежить лицо светлыми прядями","result":"contour","followup":null},{"label":"Стать блондинкой","result":"","followup":{"question":"Какой цвет сейчас?","options":[{"label":"Натуральный светлый или русый","result":"blondL"},{"label":"Тёмный или уже окрашенный","result":"blondD"}]}},{"label":"Добавить объём и глубину цвета","result":"relief","followup":null},{"label":"Исправить неудачное окрашивание","result":"fix","followup":null}],"results":[{"id":"cutw","title":"Женская стрижка","text":"Мастер подберёт форму под лицо и тип волос — от лёгкого обновления концов до нового образа.","services":["c1"],"consultFirst":false},{"id":"cutm","title":"Мужская стрижка","text":"Классика или современная форма с аккуратным контуром, которую легко уложить дома.","services":["c2"],"consultFirst":false},{"id":"tone","title":"Окрашивание волос","text":"Окрашивание в один тон, обновление цвета или закрашивание корней. Стоимость зависит от длины и густоты — назовём при записи.","services":["k1"],"consultFirst":false},{"id":"air","title":"AirTouch","text":"Мягкий переход от ваших корней к светлой длине без резкой границы — отросшие корни почти не заметны.","services":["k2"],"consultFirst":false},{"id":"contour","title":"Контуринг","text":"Светлые пряди у лица освежают образ и подчёркивают черты, не меняя весь цвет.","services":["k3"],"consultFirst":false},{"id":"blondL","title":"Тотал блонд","text":"С натуральной светлой или русой базы перейти в ровный блонд проще. Нужный оттенок доводим тонированием.","services":["k4"],"consultFirst":false},{"id":"blondD","title":"Тотал блонд — начнём с консультации","text":"С тёмной или окрашенной базы блонд часто делают в несколько этапов, чтобы сохранить качество волос. Мастер оценит волосы и скажет, сколько визитов понадобится.","services":["x1","k4"],"consultFirst":true},{"id":"relief","title":"Рельефное окрашивание","text":"Сочетание светлых и тёмных прядей даёт глубину цвета и визуальный объём.","services":["k5"],"consultFirst":false},{"id":"fix","title":"Исправление цвета","text":"Уберём нежелательный оттенок и выровняем корни и длину — пример такой работы есть в разделе «Работы». Технику выберем на консультации.","services":["x1","k1"],"consultFirst":true}]},"works":{"lead":"Фото реальных работ из студии.","strip":[{"src":"img/work-1.jpg","alt":"Светлое окрашивание с мягким переходом от корней к длине, локоны","caption":"Мягкий переход"},{"src":"img/work-2.jpg","alt":"Ровный светлый блонд на прямых волосах до лопаток","caption":"Светлый блонд"},{"src":"img/after.jpg","alt":"Тёплые светлые пряди на каштановой базе, локоны","caption":"Светлые пряди"}],"beforeAfter":{"title":"Исправление цвета","text":"Ушёл рыжий оттенок, корни и длина выровнены в один естественный тон, а светлые пряди дают объём и блеск.","before":{"src":"img/before.jpg","alt":"До: рыжий оттенок по длине, тёмные отросшие корни","caption":"Рыжий оттенок и отросшие корни"},"after":{"src":"img/after.jpg","alt":"После: натуральная каштановая база с тёплыми светлыми прядями","caption":"Натуральная база и светлые пряди"}}},"visit":{"lead":"Сложные техники строятся из нескольких оттенков, поэтому цвет выглядит естественно даже после отрастания.","steps":[{"title":"Запись","text":"По телефону или в мессенджерах. Расскажите, чего хотите, — подскажем, сколько времени заложить."},{"title":"Консультация","text":"Мастер смотрит на исходный цвет и длину, вместе выбираете технику и оттенок, называем итоговую цену."},{"title":"Стрижка или окрашивание","text":"Работаем в выбранной технике. Сложные случаи — например, уход от рыжины — тоже берём."},{"title":"Укладка и советы","text":"Показываем, как укладывать дома, и подсказываем уход, чтобы цвет держался дольше."}],"faq":[{"q":"Сколько длится сложное окрашивание?","a":"Обычно несколько часов: время зависит от техники, длины и густоты волос. Точнее скажем при записи."},{"q":"Почему цена «от»?","a":"Итоговая стоимость зависит от длины и густоты волос и от выбранной техники. Точную сумму называем на консультации, до начала работы."},{"q":"Можно ли из тёмного сразу в блонд?","a":"Иногда да, но часто переход делают в несколько этапов, чтобы сохранить качество волос. Это решается на консультации."},{"q":"Как подготовиться к окрашиванию?","a":"Лучше прийти без укладочных средств на волосах. Если нужна особая подготовка, мастер предупредит при записи."},{"q":"Как сохранить цвет дольше?","a":"Шампунь для окрашенных волос, термозащита при укладке и не слишком горячая вода. Мастер подберёт уход под ваш тип волос."}]}}</script>
+<script type="application/json" id="defaults">{"studio":{"name":"KosmaLee","nameAccent":".Beauty","kicker":"Студия красоты · Калининград","tagline":"Женские и мужские стрижки, окрашивание и сложные техники: AirTouch, контуринг, тотал блонд, рельефное окрашивание.","city":"Калининград","address":"ул. Альданская, 36","phone":"+7 (921) 260-58-28","whatsapp":"79212605828","telegram":"https://t.me/+79212605828","mapUrl":"https://yandex.ru/maps/-/CXDwaI20","bookingNote":"Запись только по телефону — онлайн-записи нет. Позвоните: мастер ответит на вопросы и подберёт удобное время.","schedule":[{"days":"Понедельник","hours":"11:00–19:00"},{"days":"Вторник","hours":"11:00–19:00"},{"days":"Среда","hours":"11:00–19:00"},{"days":"Четверг","hours":"11:00–19:00"},{"days":"Пятница","hours":"11:00–19:00"},{"days":"Суббота","hours":"11:00–15:00"},{"days":"Воскресенье","hours":"Выходной"}]},"servicesNote":"Цены указаны «от»: итоговая стоимость зависит от длины и густоты волос. Записаться можно по телефону.","services":[{"title":"Стрижки","subtitle":"Для женщин и мужчин","items":[{"id":"c1","name":"Женская стрижка","price":"от 800 ₽","desc":"Стрижка под форму лица и тип волос: обновить длину, освежить концы или полностью сменить образ.","group":""},{"id":"c2","name":"Мужская стрижка","price":"от 700 ₽","desc":"Классические и современные мужские стрижки, аккуратный контур и форма, которую легко уложить дома.","group":""}]},{"title":"Окрашивание","subtitle":"От освежения цвета до полного перехода в блонд","items":[{"id":"x1","name":"Консультация по цвету","price":"по записи","desc":"Мастер посмотрит волосы, подберёт технику и оттенок и назовёт итоговую цену.","group":""},{"id":"k1","name":"Окрашивание волос","price":"по записи","desc":"Окрашивание в один тон, обновление цвета и закрашивание корней. Стоимость назовём при записи по длине и густоте волос.","group":""},{"id":"k2","name":"AirTouch","price":"от 3 500 ₽","desc":"Мягкий переход от естественных корней к светлой длине без резкой границы.","group":"Сложное окрашивание — от 3 500 ₽"},{"id":"k3","name":"Контуринг","price":"от 3 500 ₽","desc":"Светлые пряди у лица, которые освежают образ и подчёркивают черты.","group":"Сложное окрашивание — от 3 500 ₽"},{"id":"k4","name":"Тотал блонд","price":"от 3 500 ₽","desc":"Полное осветление до ровного светлого блонда с тонированием в нужный оттенок.","group":"Сложное окрашивание — от 3 500 ₽"},{"id":"k5","name":"Рельефное окрашивание","price":"от 3 500 ₽","desc":"Сочетание светлых и тёмных прядей, которое даёт глубину цвета и визуальный объём.","group":"Сложное окрашивание — от 3 500 ₽"}]}],"consult":{"question":"Что хотите изменить?","options":[{"label":"Обновить стрижку или сменить форму","result":"","followup":{"question":"Для кого стрижка?","options":[{"label":"Женская","result":"cutw"},{"label":"Мужская","result":"cutm"}]}},{"label":"Освежить цвет или закрасить корни","result":"tone","followup":null},{"label":"Стать светлее, но естественно, без резкой границы","result":"air","followup":null},{"label":"Освежить лицо светлыми прядями","result":"contour","followup":null},{"label":"Стать блондинкой","result":"","followup":{"question":"Какой цвет сейчас?","options":[{"label":"Натуральный светлый или русый","result":"blondL"},{"label":"Тёмный или уже окрашенный","result":"blondD"}]}},{"label":"Добавить объём и глубину цвета","result":"relief","followup":null},{"label":"Исправить неудачное окрашивание","result":"fix","followup":null}],"results":[{"id":"cutw","title":"Женская стрижка","text":"Мастер подберёт форму под лицо и тип волос — от лёгкого обновления концов до нового образа.","services":["c1"],"consultFirst":false},{"id":"cutm","title":"Мужская стрижка","text":"Классика или современная форма с аккуратным контуром, которую легко уложить дома.","services":["c2"],"consultFirst":false},{"id":"tone","title":"Окрашивание волос","text":"Окрашивание в один тон, обновление цвета или закрашивание корней. Стоимость зависит от длины и густоты — назовём при записи.","services":["k1"],"consultFirst":false},{"id":"air","title":"AirTouch","text":"Мягкий переход от ваших корней к светлой длине без резкой границы — отросшие корни почти не заметны.","services":["k2"],"consultFirst":false},{"id":"contour","title":"Контуринг","text":"Светлые пряди у лица освежают образ и подчёркивают черты, не меняя весь цвет.","services":["k3"],"consultFirst":false},{"id":"blondL","title":"Тотал блонд","text":"С натуральной светлой или русой базы перейти в ровный блонд проще. Нужный оттенок доводим тонированием.","services":["k4"],"consultFirst":false},{"id":"blondD","title":"Тотал блонд — начнём с консультации","text":"С тёмной или окрашенной базы блонд часто делают в несколько этапов, чтобы сохранить качество волос. Мастер оценит волосы и скажет, сколько визитов понадобится.","services":["x1","k4"],"consultFirst":true},{"id":"relief","title":"Рельефное окрашивание","text":"Сочетание светлых и тёмных прядей даёт глубину цвета и визуальный объём.","services":["k5"],"consultFirst":false},{"id":"fix","title":"Исправление цвета","text":"Уберём нежелательный оттенок и выровняем корни и длину — пример такой работы есть в разделе «Работы». Технику выберем на консультации.","services":["x1","k1"],"consultFirst":true}]},"works":{"lead":"Фото реальных работ из студии.","strip":[{"src":"img/work-1.jpg","alt":"Светлое окрашивание с мягким переходом от корней к длине, локоны","caption":"Мягкий переход"},{"src":"img/work-2.jpg","alt":"Ровный светлый блонд на прямых волосах до лопаток","caption":"Светлый блонд"},{"src":"img/after.jpg","alt":"Тёплые светлые пряди на каштановой базе, локоны","caption":"Светлые пряди"}],"beforeAfter":{"title":"Исправление цвета","text":"Ушёл рыжий оттенок, корни и длина выровнены в один естественный тон, а светлые пряди дают объём и блеск.","before":{"src":"img/before.jpg","alt":"До: рыжий оттенок по длине, тёмные отросшие корни","caption":"Рыжий оттенок и отросшие корни"},"after":{"src":"img/after.jpg","alt":"После: натуральная каштановая база с тёплыми светлыми прядями","caption":"Натуральная база и светлые пряди"}}},"visit":{"lead":"Сложные техники строятся из нескольких оттенков, поэтому цвет выглядит естественно даже после отрастания.","steps":[{"title":"Запись по телефону","text":"Позвоните и расскажите, чего хотите, — мастер подберёт удобное время и подскажет, сколько его заложить."},{"title":"Консультация","text":"Мастер смотрит на исходный цвет и длину, вместе выбираете технику и оттенок, называем итоговую цену."},{"title":"Стрижка или окрашивание","text":"Работаем в выбранной технике. Сложные случаи — например, уход от рыжины — тоже берём."},{"title":"Укладка и советы","text":"Показываем, как укладывать дома, и подсказываем уход, чтобы цвет держался дольше."}],"faq":[{"q":"Можно ли записаться онлайн?","a":"Нет, запись только по телефону. Так мастер сразу уточнит детали, ответит на вопросы и подберёт удобное время."},{"q":"Сколько длится сложное окрашивание?","a":"Обычно несколько часов: время зависит от техники, длины и густоты волос. Точнее скажем при записи."},{"q":"Почему цена «от»?","a":"Итоговая стоимость зависит от длины и густоты волос и от выбранной техники. Точную сумму называем на консультации, до начала работы."},{"q":"Можно ли из тёмного сразу в блонд?","a":"Иногда да, но часто переход делают в несколько этапов, чтобы сохранить качество волос. Это решается на консультации."},{"q":"Как подготовиться к окрашиванию?","a":"Лучше прийти без укладочных средств на волосах. Если нужна особая подготовка, мастер предупредит при записи."},{"q":"Как сохранить цвет дольше?","a":"Шампунь для окрашенных волос, термозащита при укладке и не слишком горячая вода. Мастер подберёт уход под ваш тип волос."}]}}</script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'';
 const digits=s=>String(s||'').replace(/\D/g,'');
-const ls={get(k,d){try{const v=localStorage.getItem('kosma:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('kosma:'+k,JSON.stringify(v))}catch(e){}}};
-let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2400)}
-function fmtPhone(v){let d=v.replace(/\D/g,'');if(!d)return'';if(d[0]==='8')d='7'+d.slice(1);if(d[0]!=='7')d='7'+d;d=d.slice(0,11);let s='+7';if(d.length>1)s+=' ('+d.slice(1,4);if(d.length>=4)s+=')';if(d.length>4)s+=' '+d.slice(4,7);if(d.length>7)s+='-'+d.slice(7,9);if(d.length>9)s+='-'+d.slice(9,11);return s}
-const phoneOk=v=>v.replace(/\D/g,'').length===11;
 
 /* ---------- содержимое: сначала встроенная копия, затем свежий content.json ---------- */
 let C;try{C=JSON.parse($('#defaults').textContent)}catch(e){C={studio:{},services:[],consult:{options:[],results:[]},works:{strip:[]},visit:{steps:[],faq:[]}}}
-let SVC={},picked=new Set(),bookingVisible=false;
+let SVC={};
 
 function renderStudio(){const s=C.studio||{},brand=(s.name||'')+(s.nameAccent||''),tel='tel:+'+digits(s.phone);
  $$('[data-brand]').forEach(e=>{e.innerHTML=esc(s.name)+'<span>'+esc(s.nameAccent)+'</span>'});$$('[data-brandtext]').forEach(e=>e.textContent=brand);$('#mapName').textContent=brand;
  $('#logo [data-n]').textContent=s.name||'';$('#logo [data-a]').textContent=s.nameAccent||'';document.title=brand;
  $('#kicker').textContent=s.kicker||'';$('#tagline').textContent=s.tagline||'';
- $$('[data-tel]').forEach(e=>{e.href=tel;e.textContent=s.phone||''});$$('[data-addr]').forEach(e=>e.textContent=s.address||'');
+ $$('[data-tel]').forEach(e=>{e.href=tel;e.textContent=s.phone||''});$$('[data-telhref]').forEach(e=>e.href=tel);$$('[data-addr]').forEach(e=>e.textContent=s.address||'');
  const full=[s.city,s.address].filter(Boolean).join(', ');$('#addrFull').textContent=full;$('#footAddr').textContent=full;
  $('#bookNote').textContent=s.bookingNote||'';
  const m=[];if(digits(s.phone))m.push(`<a class="btn btn-d" href="${tel}">Позвонить</a>`);if(safeUrl(s.telegram))m.push(`<a class="btn btn-l" href="${esc(s.telegram)}" target="_blank" rel="noopener">Telegram</a>`);if(digits(s.whatsapp))m.push(`<a class="btn btn-l" href="https://wa.me/${digits(s.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>`);$('#msgr').innerHTML=m.join('');
- const hs=(s.schedule||[]).filter(r=>r.days||r.hours);$('#hoursRow').hidden=!hs.length;$('#hours').innerHTML=hs.map(r=>`<div><span>${esc(r.days)}</span><b>${esc(r.hours)}</b></div>`).join('');
+ const hs=(s.schedule||[]).filter(r=>r.days||r.hours),DN=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'],now=new Date(),today=DN[now.getDay()];let st='';
+ const rows=hs.map(r=>{const isT=String(r.days).trim().toLowerCase()===today,off=/выходн/i.test(r.hours);
+  if(isT){const m=String(r.hours).match(/(\d{1,2})[:.](\d{2})\s*[–—-]\s*(\d{1,2})[:.](\d{2})/),t=now.getHours()*60+now.getMinutes();
+   if(off)st='<p class="snow off">Сегодня выходной</p>';else if(m){const a=+m[1]*60+ +m[2],b=+m[3]*60+ +m[4];st=t>=a&&t<b?`<p class="snow on">Сейчас открыто · до ${m[3]}:${m[4]}</p>`:t<a?`<p class="snow">Сегодня откроемся в ${m[1]}:${m[2]}</p>`:'<p class="snow">Сейчас закрыто</p>'}}
+  return`<div class="sr${isT?' today':''}"><span>${esc(r.days)}${isT?'<i>сегодня</i>':''}</span><b${off?' class="off"':''}>${esc(r.hours)}</b></div>`}).join('');
+ $('#sched').innerHTML=hs.length?st+rows:`<p class="sempty">Время работы уточняйте по телефону <a data-tel href="${tel}">${esc(s.phone)}</a>.</p>`;
  const mu=safeUrl(s.mapUrl);$('#mapLink').hidden=!mu;if(mu)$('#mapLink').href=mu;
 }
 function renderServices(){SVC={};$('#svcNote').textContent=C.servicesNote||'';
  $('#svcGrid').innerHTML=(C.services||[]).map(cat=>{let g='',rows='';for(const it of cat.items||[]){SVC[it.id]=it;if(it.group&&it.group!==g){g=it.group;rows+=`<p class="sub-h">${esc(g)}</p>`}else if(!it.group)g='';
-  rows+=`<div class="row"><h4>${esc(it.name)}</h4><span class="pr">${esc(it.price)}</span><button class="add" type="button" data-id="${esc(it.id)}" aria-pressed="${picked.has(it.id)}" aria-label="Добавить в запись: ${esc(it.name)}">+</button>${it.desc?`<p>${esc(it.desc)}</p>`:''}</div>`}
-  return`<article class="svc"><h3>${esc(cat.title)}</h3>${cat.subtitle?`<p class="for">${esc(cat.subtitle)}</p>`:''}${rows}</article>`}).join('');
- $('#bAdd').innerHTML='<option value="">Выберите из списка</option>'+Object.values(SVC).map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
- picked=new Set([...picked].filter(id=>SVC[id]));}
+  rows+=`<div class="row"><h4>${esc(it.name)}</h4><span class="pr">${esc(it.price)}</span>${it.desc?`<p>${esc(it.desc)}</p>`:''}</div>`}
+  return`<article class="svc"><h3>${esc(cat.title)}</h3>${cat.subtitle?`<p class="for">${esc(cat.subtitle)}</p>`:''}${rows}</article>`}).join('')}
 function renderWorks(){const w=C.works||{};$('#worksLead').textContent=w.lead||'';
  $('#strip').innerHTML=(w.strip||[]).map(p=>`<figure><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy">${p.caption?`<figcaption>${esc(p.caption)}</figcaption>`:''}</figure>`).join('');
  const b=w.beforeAfter;$('#ba').hidden=!(b&&b.before&&b.after&&b.before.src&&b.after.src);
  if(!$('#ba').hidden)$('#ba').innerHTML=`<figure><div class="ph"><img src="${esc(b.before.src)}" alt="${esc(b.before.alt)}" loading="lazy"><span class="lbl">До</span></div><figcaption>${esc(b.before.caption)}</figcaption></figure><figure><div class="ph"><img src="${esc(b.after.src)}" alt="${esc(b.after.alt)}" loading="lazy"><span class="lbl after">После</span></div><figcaption>${esc(b.after.caption)}</figcaption></figure><div class="ba-text"><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p><a class="btn btn-l" href="#booking" style="align-self:flex-start">Записаться на консультацию</a></div>`}
 function renderVisit(){const v=C.visit||{};$('#visitLead').textContent=v.lead||'';$('#steps').innerHTML=(v.steps||[]).map(s=>`<li><b>${esc(s.title)}</b><span>${esc(s.text)}</span></li>`).join('');$('#faq').innerHTML=(v.faq||[]).map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
 
-/* ---------- выбранные услуги ---------- */
-function renderBar(){const n=picked.size,bar=$('#bar');if(!n||bookingVisible){bar.hidden=true;return}$('#barTxt').textContent='В записи: '+[...picked].map(id=>SVC[id].name).join(', ');bar.hidden=false}
-function renderPicked(){$('#bPicked').innerHTML=[...picked].map(id=>`<span class="pk">${esc(SVC[id].name)}<button type="button" data-un="${esc(id)}" aria-label="Убрать">×</button></span>`).join('')||'<span class="note" style="font-size:15px">Пока ничего не выбрано — добавьте услугу или напишите пожелание в комментарии.</span>'}
-function setPicked(){ls.set('picked',[...picked]);$$('.add').forEach(b=>b.setAttribute('aria-pressed',picked.has(b.dataset.id)));renderPicked();renderBar()}
-function togglePick(id,on){if(!SVC[id])return;if(on===undefined)on=!picked.has(id);on?picked.add(id):picked.delete(id);setPicked()}
-new IntersectionObserver(e=>{bookingVisible=e[0].isIntersecting;renderBar()},{threshold:.12}).observe($('#booking'));
-document.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;togglePick(b.dataset.id);toast(picked.has(b.dataset.id)?'Добавлено в запись':'Убрано из записи')});
-
 /* ---------- подбор услуги ---------- */
 let qPath=[];
 function qNode(){let n={question:C.consult?.question,options:C.consult?.options||[]};for(const i of qPath){const o=n.options[i];if(!o||!o.followup)break;n=o.followup}return n}
-function showResult(id){const r=(C.consult?.results||[]).find(x=>x.id===id),box=$('#qz');if(!r){box.innerHTML='<p class="why">Для этого варианта рекомендация ещё не заполнена. Позвоните — подскажем.</p><button class="link" type="button" data-restart>Начать заново</button>';return}
+function showResult(id){const r=(C.consult?.results||[]).find(x=>x.id===id),box=$('#qz'),tel='tel:+'+digits(C.studio?.phone);
+ if(!r){box.innerHTML='<p class="why">Для этого варианта подсказка ещё не заполнена. Позвоните — мастер посоветует.</p><button class="link" type="button" data-restart>Начать заново</button>';return}
  const ids=(r.services||[]).filter(i=>SVC[i]);
- box.innerHTML=`<p class="qstep">Рекомендация</p>${r.consultFirst?'<p class="urg">Сначала консультация</p>':''}<h3>${esc(r.title)}</h3><p class="why">${esc(r.text)}</p>${ids.length?`<div class="rlist">${ids.map(i=>`<div><span>${esc(SVC[i].name)}</span><b>${esc(SVC[i].price)}</b></div>`).join('')}</div>`:''}<div class="qnav">${ids.length?`<button class="btn btn-d" type="button" data-go="${esc(ids.join(','))}">Записаться с этим</button>`:''}<a class="btn btn-l" href="tel:+${digits(C.studio?.phone)}">Позвонить</a><button class="link" type="button" data-restart>Начать заново</button></div>`}
+ box.innerHTML=`<p class="qstep">Подсказка</p>${r.consultFirst?'<p class="urg">Сначала консультация</p>':''}<h3>${esc(r.title)}</h3><p class="why">${esc(r.text)}</p>${ids.length?`<div class="rlist">${ids.map(i=>`<div><span>${esc(SVC[i].name)}</span><b>${esc(SVC[i].price)}</b></div>`).join('')}</div>`:''}<div class="qnav"><a class="btn btn-d" href="${tel}">Позвонить и записаться</a><a class="btn btn-l" href="#booking">График работы</a><button class="link" type="button" data-restart>Начать заново</button></div>`}
 function renderQ(){const n=qNode();$('#qz').innerHTML=`<p class="qstep">Вопрос ${qPath.length+1}</p><h3>${esc(n.question)}</h3><div class="opts">${(n.options||[]).map((o,i)=>`<button class="opt" type="button" data-i="${i}">${esc(o.label)}</button>`).join('')}</div>${qPath.length?'<div class="qnav"><button class="link" type="button" data-back>← Назад</button></div>':''}`}
-$('#qz').addEventListener('click',e=>{const o=e.target.closest('.opt');if(o){const i=+o.dataset.i,opt=qNode().options[i];if(opt.followup&&(opt.followup.options||[]).length){qPath.push(i);renderQ()}else showResult(opt.result);return}
- if(e.target.closest('[data-back]')){qPath.pop();renderQ();return}if(e.target.closest('[data-restart]')){qPath=[];renderQ();return}
- const g=e.target.closest('[data-go]');if(g){g.dataset.go.split(',').forEach(id=>SVC[id]&&picked.add(id));setPicked();$('#booking').scrollIntoView();toast('Добавлено в запись')}});
+$('#qz').addEventListener('click',e=>{const o=e.target.closest('.opt');if(o){const i=+o.dataset.i,opt=qNode().options[i];if(opt.followup&&(opt.followup.options||[]).length){qPath.push(i);renderQ()}else showResult(opt.result);if(innerWidth<860)$('#qz').scrollIntoView({block:'nearest'});return}
+ if(e.target.closest('[data-back]')){qPath.pop();renderQ();return}if(e.target.closest('[data-restart]')){qPath=[];renderQ()}});
 
-/* ---------- запись ---------- */
-$('#bAdd').addEventListener('change',e=>{if(e.target.value){togglePick(e.target.value,true);e.target.value=''}});
-$('#bPicked').addEventListener('click',e=>{const b=e.target.closest('[data-un]');if(b)togglePick(b.dataset.un,false)});
-const days=[];{const d=new Date();d.setHours(0,0,0,0);for(let i=0;i<14;i++){days.push(new Date(d));d.setDate(d.getDate()+1)}}
-const dk=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
-const st=Object.assign({len:'',day:'',part:''},ls.get('pick',{}));if(!days.some(d=>dk(d)===st.day))st.day='';
-function renderDays(){$('#bDays').innerHTML=days.map((d,i)=>`<button type="button" class="chip" data-d="${dk(d)}" aria-pressed="${dk(d)===st.day}"><span>${i===0?'Сегодня':i===1?'Завтра':d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'}).replace('.','')}</span><small>${d.toLocaleDateString('ru-RU',{weekday:'short'})}</small></button>`).join('')}
-function renderSegs(){$$('#bLen .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===st.len));$$('#bPart .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===st.part));ls.set('pick',st)}
-$('#bDays').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){st.day=st.day===b.dataset.d?'':b.dataset.d;renderDays();renderSegs()}});
-$('#bLen').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){st.len=st.len===b.dataset.v?'':b.dataset.v;renderSegs()}});
-$('#bPart').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){st.part=st.part===b.dataset.v?'':b.dataset.v;renderSegs()}});
-const ph=$('#bPhone');ph.addEventListener('input',()=>{ph.value=fmtPhone(ph.value)});
-{const d=ls.get('draft',{});for(const k of['bName','bPhone','bNote'])if(d[k])$('#'+k).value=d[k]}
-$('#bk').addEventListener('input',()=>{const d={};for(const k of['bName','bPhone','bNote'])d[k]=$('#'+k).value;ls.set('draft',d)});
-$('#bk').addEventListener('submit',e=>{e.preventDefault();const err=$('#bErr'),v=id=>$('#'+id).value.trim(),s=C.studio||{},miss=[];
- if(!picked.size&&!v('bNote'))miss.push('услугу или комментарий');if(!st.day)miss.push('день');if(!v('bName'))miss.push('имя');if(!phoneOk(v('bPhone')))miss.push('телефон');
- if(miss.length){err.textContent='Укажите '+miss.join(', ')+'.';return}err.textContent='';
- const d=days.find(x=>dk(x)===st.day),when=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})+(st.part?', '+st.part:'');
- const msg=`Здравствуйте! Хочу записаться в ${(s.name||'')+(s.nameAccent||'')}.\nУслуги: ${[...picked].map(id=>SVC[id].name).join(', ')||'см. комментарий'}${st.len?'\nДлина волос: '+st.len:''}\nКогда удобно: ${when}\nИмя: ${v('bName')}, телефон: ${v('bPhone')}${v('bNote')?'\nКомментарий: '+v('bNote'):''}`;
- const acts=[];if(digits(s.whatsapp))acts.push(`<a class="btn btn-d" href="https://wa.me/${digits(s.whatsapp)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Отправить в WhatsApp</a>`);
- if(safeUrl(s.telegram))acts.push(`<a class="btn btn-l" id="bTg" href="${esc(s.telegram)}" target="_blank" rel="noopener">Скопировать и открыть Telegram</a>`);
- acts.push(`<button class="btn btn-l" type="button" id="bCopy">Скопировать</button>`,`<a class="btn btn-l" href="tel:+${digits(s.phone)}">Позвонить</a>`);
- $('#bkForm').hidden=true;const dn=$('#bkDone');dn.hidden=false;
- dn.innerHTML=`<p class="qstep">Сообщение готово</p><div class="msg">${esc(msg)}</div><div class="cta" style="margin-top:0">${acts.join('')}</div><p class="note" style="margin:16px 0 0">В WhatsApp текст подставится сам. Для Telegram он скопируется — вставьте его в чат. Номер для звонка: <span class="nowrap">${esc(s.phone)}</span>.</p><button class="link" type="button" id="bBack" style="margin-top:10px">← Изменить карточку</button>`;
- const copy=()=>navigator.clipboard?.writeText(msg).then(()=>toast('Текст скопирован'),()=>toast('Не удалось скопировать'));
- $('#bCopy').onclick=copy;if($('#bTg'))$('#bTg').addEventListener('click',copy);$('#bBack').onclick=()=>{dn.hidden=true;$('#bkForm').hidden=false}});
+/* ---------- нижняя панель на телефоне прячется, когда открыт раздел контактов ---------- */
+new IntersectionObserver(e=>{$('#mbar').classList.toggle('hide',e[0].isIntersecting)},{threshold:.12}).observe($('#booking'));
 
-function renderAll(){renderStudio();renderServices();renderWorks();renderVisit();qPath=[];renderQ();setPicked()}
-picked=new Set(ls.get('picked',[])||[]);renderAll();renderDays();renderSegs();
+function renderAll(){renderStudio();renderServices();renderWorks();renderVisit();qPath=[];renderQ()}
+renderAll();
 fetch('content.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.studio){C=j;renderAll()}}).catch(()=>{});
+
+/* ---------- меню на телефоне ---------- */
+{const top=$('#top'),mb=$('#menuBtn'),set=o=>{top.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Закрыть':'Меню'};
+ mb.addEventListener('click',()=>set(!top.classList.contains('open')));$('#nav').addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ document.addEventListener('click',e=>{if(!e.target.closest('#top'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}
 
 /* ---------- шапка, прокрутка и «пудра» на логотипе ---------- */
 const hero=$('#hero'),hm=$('#heroMeta'),top=$('#top'),logo=$('#logo');let tick=false,pPrev=0,glowT;
-function powder(){logo.classList.remove('glow');void logo.offsetWidth;logo.classList.add('glow');const d=logo.querySelector('.dust');d.innerHTML='';
- for(let i=0;i<30;i++){const s=document.createElement('i');s.style.cssText=`left:${4+Math.random()*92}%;top:${Math.random()*50}%;--s:${2+Math.random()*4}px;--d:${1+Math.random()*.9}s;--dx:${((Math.random()-.5)*30).toFixed(0)}px;--dy:${(20+Math.random()*50).toFixed(0)}px;animation-delay:${(Math.random()*.5).toFixed(2)}s`;d.appendChild(s)}
- clearTimeout(glowT);glowT=setTimeout(()=>{logo.classList.remove('glow');d.innerHTML=''},2600)}
+function glow(){logo.classList.remove('glow');void logo.offsetWidth;logo.classList.add('glow');clearTimeout(glowT);glowT=setTimeout(()=>logo.classList.remove('glow'),2300)}
+logo.addEventListener('kosma-glow',glow);
 function onScroll(){tick=false;const span=hero.offsetHeight-innerHeight,p=span>0?Math.min(1,Math.max(0,scrollY/span)):0;
- if(pPrev<.42&&p>=.42)powder();pPrev=p;hm.style.opacity=String(Math.max(0,1-p*4));top.classList.toggle('solid',scrollY>span-80)}
+ if(pPrev<.7&&p>=.7&&$('.stage').classList.contains('nogl'))glow();pPrev=p;hm.style.opacity=String(Math.max(0,1-p*4));top.classList.toggle('solid',scrollY>span-80)}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});addEventListener('resize',onScroll);onScroll();
 }
 </script>
@@ -372,7 +343,7 @@ function run(THREE){
 const V3=THREE.Vector3,PI=Math.PI;
 const R=new THREE.WebGLRenderer({canvas:cvs,antialias:true,powerPreference:'high-performance'});
 const mob=Math.min(innerWidth,innerHeight)<700;
-R.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.5:1.75));
+R.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.25:1.75));
 R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
@@ -391,7 +362,7 @@ pan(90,40,C(5,5,5),0,48,0,PI/2,0);pan(10,60,C(3,3,3),-95,25,0,0,PI/2);pan(10,60,
 const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(env,.04,.1,400).texture;
 
 const key=new THREE.DirectionalLight(0xfffaf4,2.6);key.position.set(-40,90,35);key.castShadow=true;
-Object.assign(key.shadow.camera,{left:-75,right:75,top:65,bottom:-65,near:10,far:260});key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0004;key.shadow.normalBias=.03;key.shadow.radius=5;
+Object.assign(key.shadow.camera,{left:-75,right:75,top:65,bottom:-65,near:10,far:260});key.shadow.mapSize.set(mob?1024:2048,mob?1024:2048);key.shadow.bias=-.0004;key.shadow.normalBias=.03;key.shadow.radius=5;
 scene.add(key,key.target,new THREE.HemisphereLight(0xffffff,0xd8d2d8,.9));
 
 /* ---- стол ---- */
@@ -473,13 +444,13 @@ function buildDuster(){
  const g=new THREE.Group(),tiltG=new THREE.Group();g.add(tiltG);
  const h=lathe([[0,0],[.75,.05],[.92,.4],[.9,.9],[.62,3],[.56,5.5],[.66,7.5],[.82,8.8],[.85,9]],40);h.rotateZ(-PI/2);tiltG.add(new THREE.Mesh(h,M.gloss));
  const f=lathe([[.85,8.9],[.95,9.2],[1.05,10.5],[1.2,11.6],[1.18,11.8],[.9,11.8]],40);f.rotateZ(-PI/2);tiltG.add(new THREE.Mesh(f,M.gold));
- const geo=strands(.03,.018,0x3b2b22,0xf0e4d2,.15,.85),N=mob?900:1400,im=new THREE.InstancedMesh(geo,M.fluff,N),m=new THREE.Matrix4(),q=new THREE.Quaternion(),X=new V3(1,0,0),d=new V3(),p=new V3(),s=new V3();
+ const geo=strands(.03,.018,0x3b2b22,0xf0e4d2,.15,.85),N=mob?650:1400,im=new THREE.InstancedMesh(geo,M.fluff,N),m=new THREE.Matrix4(),q=new THREE.Quaternion(),X=new V3(1,0,0),d=new V3(),p=new V3(),s=new V3();
  let Rmax=0,xR=12;
  for(let i=0;i<N;i++){const r=1.08*Math.sqrt(Math.random()),a=Math.random()*PI*2,ph=.85*(r/1.08)+Math.random()*.12,L=5.3*(.86+.14*Math.cos(ph*1.4))*(.93+.07*Math.random());
   d.set(Math.cos(ph),Math.sin(ph)*Math.cos(a),Math.sin(ph)*Math.sin(a));q.setFromUnitVectors(X,d);p.set(11.7,r*Math.cos(a),r*Math.sin(a));s.set(L,1,1);m.compose(p,q,s);im.setMatrixAt(i,m);
   const ty=p.y+d.y*L,tz=p.z+d.z*L,rr=Math.hypot(ty,tz);if(rr>Rmax){Rmax=rr;xR=11.7+d.x*L}}
- tiltG.add(im);tiltG.rotation.z=Math.atan2(Rmax-.9,xR-.5);tiltG.position.y=.9;
- shadowy(g);return{g,tip:new V3(14,0,0),tiltG};
+ const fl=new THREE.Group();fl.position.x=11.7;im.position.x=-11.7;fl.add(im);tiltG.add(fl);tiltG.rotation.z=Math.atan2(Rmax-.9,xR-.5);tiltG.position.y=.9;
+ shadowy(g);return{g,tip:new V3(14,0,0),tiltG,fl};
 }
 /* ---- миска с краской и лента краски из тюбика ---- */
 function buildBowl(){
@@ -545,7 +516,7 @@ const powder=new THREE.Mesh(pg,new THREE.ShaderMaterial({uniforms:powU,transpare
  fragmentShader:`uniform sampler2D map;uniform vec3 col;varying vec2 vUv;varying float vA;void main(){float a=texture2D(map,vUv).a*vA;if(a<.003)discard;gl_FragColor=vec4(col,a);}`}));
 powder.frustumCulled=false;powder.renderOrder=5;scene.add(powder);const PW=[];
 function updPowder(dt){for(let i=PW.length-1;i>=0;i--){const q=PW[i];q.age+=dt;if(q.age>q.life){PW.splice(i,1);continue}q.v.multiplyScalar(Math.exp(-1.6*dt));q.v.y-=1.5*dt;q.p.addScaledVector(q.v,dt)}
- let n=0;for(const q of PW){const k=q.age/q.life;iP.array.set([q.p.x,q.p.y,q.p.z],n*3);iD.array[n*2]=q.s*(1+2.2*k);iD.array[n*2+1]=.34*Math.min(1,k*6)*(1-k);n++}pg.instanceCount=n;iP.needsUpdate=true;iD.needsUpdate=true}
+ let n=0;for(const q of PW){const k=q.age/q.life;iP.array.set([q.p.x,q.p.y,q.p.z],n*3);iD.array[n*2]=q.s*(1+2.2*k);iD.array[n*2+1]=(q.a||.34)*Math.min(1,k*6)*(1-k);n++}pg.instanceCount=n;iP.needsUpdate=true;iD.needsUpdate=true}
 
 /* тема страницы: цвет стола и пудры */
 function theme(){const c=new THREE.Color(getComputedStyle(stage).backgroundColor);tableMat.color.copy(c);scene.background=c.clone();const dark=c.r+c.g+c.b<.6;powU.col.value.setRGB(dark?.86:.6,dark?.8:.5,dark?.72:.4)}
@@ -555,11 +526,31 @@ theme();new MutationObserver(theme).observe(document.documentElement,{attributes
 function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(stage);size();
 let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting},{rootMargin:'200px'}).observe(heroEl);
-let mx=0,my=0,tmx=0,tmy=0;addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1},{passive:true});
+let mx=0,my=0,tmx=0,tmy=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1},{passive:true});
 const clock=new THREE.Clock(),tgt=new V3(),tmp=new V3(),duTilt=DU.tiltG.rotation.z;
-const logoEl=document.getElementById('logo'),ray=new THREE.Raycaster(),airPlane=new THREE.Plane(UP,-11),ndc=new THREE.Vector2(),aimP=new V3();
-function aim(){const r=logoEl.getBoundingClientRect(),s=stage.getBoundingClientRect();ndc.set(((r.left+r.width*.5-s.left)/s.width)*2-1,-(((r.top+r.height*.08-s.top)/s.height)*2-1));ray.setFromCamera(ndc,cam);return(ray.ray.intersectPlane(airPlane,aimP)||aimP.set(0,11,0)).clone()}
-let t=0,pS=0,first=true,accP=0,prevYaw=2.75;
+const logoEl=document.getElementById('logo'),nameEl=logoEl.querySelector('[data-n]'),accEl=logoEl.querySelector('[data-a]'),dustEl=logoEl.querySelector('.dust');
+const ray=new THREE.Raycaster(),airPlane=new THREE.Plane(UP,-11),ndc=new THREE.Vector2(),aimP=new V3();
+/* точка экрана → точка в воздухе над столом, где проходит кисть */
+function toAir(x,y){const s=stage.getBoundingClientRect();ndc.set(((x-s.left)/s.width)*2-1,-(((y-s.top)/s.height)*2-1));ray.setFromCamera(ndc,cam);return(ray.ray.intersectPlane(airPlane,aimP)||aimP.set(0,11,0)).clone()}
+/* путь кисти по всему логотипу: одна строка — слева направо; две строки — по первой вправо, по второй обратно */
+const textBox=el=>{const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect()};
+function logoPath(){const A=textBox(nameEl),B=textBox(accEl),two=B.top>A.top+A.height*.5,ya=A.top+A.height*.36,yb=B.top+B.height*.36;
+ return two?[[A.left+A.width*.02,ya],[A.right-A.width*.03,ya],[B.right-B.width*.05,yb],[B.left+B.width*.04,yb]]:[[A.left+A.width*.02,ya],[B.right-B.width*.04,yb]]}
+function along(P,u){const d=[];let L=0;for(let i=0;i<P.length-1;i++){const s=Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);d.push(s);L+=s}
+ let s=u*L;for(let i=0;i<d.length;i++){if(s<=d[i]||i===d.length-1){const f=d[i]?Math.min(1,s/d[i]):0;return[P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f]}s-=d[i]}}
+function plen(P){let L=0;for(let i=0;i<P.length-1;i++)L+=Math.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]);return L}
+const scr=new V3();function toScr(v){const s=stage.getBoundingClientRect();scr.copy(v).project(cam);return[s.left+(scr.x+1)/2*s.width,s.top+(1-scr.y)/2*s.height]}
+/* отблеск по буквам идёт ровно за кистью */
+function sheen(el,x,y,on){const r=el.getBoundingClientRect(),act=on&&y>r.top-r.height*.3&&y<r.bottom+r.height*.3;el.style.setProperty('--x',(act?(x-r.left)/r.width*100:-60).toFixed(1)+'%')}
+let specks=0,speckAcc=0,glowed=false;
+function speck(x,y){if(specks>36)return;const r=logoEl.getBoundingClientRect(),i=document.createElement('i');specks++;
+ i.style.cssText=`left:${((x-r.left)/r.width*100+(Math.random()-.5)*4).toFixed(1)}%;top:${((y-r.top)/r.height*100+(Math.random()-.3)*14).toFixed(1)}%;--s:${(1.8+Math.random()*1.8).toFixed(1)}px;--d:${(1.7+Math.random()*.9).toFixed(2)}s;--dx:${((Math.random()-.5)*16).toFixed(0)}px;--dy:${(16+Math.random()*26).toFixed(0)}px`;
+ dustEl.appendChild(i);setTimeout(()=>{i.remove();specks--},2800)}
+/* касание кистью: мягкое облачко пудры ложится на буквы */
+let puffs=0;function puff(x,y,z){if(puffs>7)return;const r=logoEl.getBoundingClientRect(),b=document.createElement('b');puffs++;
+ b.style.cssText=`left:${(x-r.left).toFixed(0)}px;top:${(y-r.top).toFixed(0)}px;--z:${z.toFixed(0)}px`;dustEl.appendChild(b);setTimeout(()=>{b.remove();puffs--},2000)}
+const bs={p:new V3(),q:new THREE.Quaternion(),tilt:0,ty:.9,init:false};
+let t=0,pS=0,first=true,accP=0,pPrevS=0,prevWave=0,lastS=0;
 function frame(){
  requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta());if(!vis&&!first)return;t+=dt;
  const span=heroEl.offsetHeight-innerHeight,pT=span>0?Math.min(1,Math.max(0,-heroEl.getBoundingClientRect().top/span)):0;
@@ -569,16 +560,30 @@ function frame(){
  const a=cam.aspect,k=a<1.4?Math.min(2.5,1.45/a):1,L=a<.9?LM:LD;if(L!==cur)place(L);
  tgt.set(L.cam[0]+mx*1.5,0,L.cam[1]);cam.position.set(tgt.x+mx*2,72*k-my*2,tgt.z+49*k);cam.lookAt(tgt);cam.updateMatrixWorld();
 
- /* сметка: взлетает к логотипу, машет над ним, пудрит — и возвращается на стол */
- const up=seg(0,.2)*(1-seg(.72,.95)),w=lin(.2,.72),env=Math.min(1,w*6)*Math.min(1,(1-w)*6);
- const yaw=3.75+.5*Math.sin(w*PI*6)*env+idle*up*.08*Math.sin(t*2.4),qA=qY(yaw);
- DU.g.position.set(0,0,0);DU.g.quaternion.copy(qA);DU.tiltG.rotation.z=-.55;DU.tiltG.position.y=0;DU.g.updateMatrixWorld();DU.tiltG.localToWorld(tmp.copy(DU.tip));
- const airP=aim().sub(tmp);airP.y+=1.1*Math.abs(Math.sin(w*PI*6))*env;
- DU.g.position.lerpVectors(V(L.du.x,0,L.du.z),airP,up);DU.g.quaternion.copy(qY(2.75)).slerp(qA,up);
- DU.tiltG.rotation.z=duTilt+(-.55-duTilt)*up;DU.tiltG.position.y=.9*(1-up);DU.g.updateMatrixWorld();
- const angV=Math.abs(yaw-prevYaw)/Math.max(dt,1e-3);prevYaw=yaw;
- DU.tiltG.localToWorld(tmp.copy(DU.tip));accP+=Math.min(90,angV*45)*up*dt;
- while(accP>=1&&PW.length<PM){accP--;PW.push({p:tmp.clone().add(V((Math.random()-.5)*4,(Math.random()-.5)*2,(Math.random()-.5)*4)),v:V((Math.random()-.5)*8,-2-Math.random()*4,(Math.random()-.5)*8),age:0,life:1.6+Math.random()*1.4,s:2.5+Math.random()*3})}if(accP>=1)accP=0;
+ /* сметка: поднимается и проходит по всему логотипу, по пути помахивая — как в первом варианте:
+    качается вокруг ручки плавной дугой, на краях чуть приподнимается, с ворса слетает пудра; потом ложится обратно */
+ const up=seg(0,.18)*(1-seg(.74,.95)),us=lin(.18,.72),u=us*us*(3-2*us),P=logoPath(),[sx,sy]=along(P,u),sweeping=up>.96&&us>0&&us<1;
+ const moving=Math.abs(pS-pPrevS)>1e-5;pPrevS=pS;const going=sweeping&&moving;
+ const H=textBox(nameEl).height||60,env=(RM?0:1)*Math.min(1,us*6)*Math.min(1,(1-us)*6)*up,wv=Math.sin(us*PI*5),wave=.6*wv*env,lift=1.2*Math.abs(wv)*env;
+ const yawT=4.6+idle*.08*Math.sin(t*2.4)*up,qT=qY(yawT);
+ DU.g.position.set(0,0,0);DU.g.quaternion.copy(qT);DU.tiltG.rotation.z=-.55;DU.tiltG.position.y=0;DU.g.updateMatrixWorld();DU.tiltG.localToWorld(tmp.copy(DU.tip));
+ const airP=toAir(sx,sy).sub(tmp);
+ const restP=V(L.du.x,0,L.du.z),tP=restP.clone().lerp(airP,up),tQ=qY(2.75).slerp(qT,up),tTilt=duTilt+(-.55-duTilt)*up,tTy=.9*(1-up);
+ if(!bs.init){bs.p.copy(tP);bs.q.copy(tQ);bs.tilt=tTilt;bs.ty=tTy;bs.init=true}
+ const kk=RM?1:1-Math.exp(-dt*6);bs.p.lerp(tP,kk);bs.q.slerp(tQ,kk);bs.tilt+=(tTilt-bs.tilt)*kk;bs.ty+=(tTy-bs.ty)*kk;
+ /* взмах вокруг ручки: ворс идёт дугой влево-вправо по буквам */
+ DU.g.position.copy(bs.p);DU.g.position.y+=lift;DU.g.quaternion.copy(bs.q).multiply(qY(wave));DU.tiltG.rotation.z=bs.tilt;DU.tiltG.position.y=bs.ty;DU.g.updateMatrixWorld();
+ DU.tiltG.localToWorld(tmp.copy(DU.tip));const[bx,by]=toScr(tmp);
+ sheen(nameEl,bx,by,sweeping);sheen(accEl,bx,by,sweeping);
+ /* пудра слетает тем сильнее, чем быстрее взмах */
+ const angV=Math.abs(wave-prevWave)/Math.max(dt,1e-3);prevWave=wave;
+ accP+=Math.min(60,angV*30)*up*dt;
+ while(accP>=1&&PW.length<PM){accP--;PW.push({p:tmp.clone().add(V((Math.random()-.5)*4,(Math.random()-.5)*2,(Math.random()-.5)*4)),v:V((Math.random()-.5)*8,Math.random()*2.5,(Math.random()-.5)*8),age:0,life:1.8+Math.random()*1.4,s:2+Math.random()*2.2,a:.24})}if(accP>=1)accP=0;
+ /* в нижней точке взмаха кисть касается букв — на них ложится облачко пудры */
+ if(wv*lastS<0&&going&&env>.3&&!RM){puff(bx,by+H*.05,Math.max(28,H*.55));for(let j=0;j<4;j++)speck(bx,by)}
+ lastS=wv;
+ speckAcc+=(going&&!RM?Math.min(14,angV*8):0)*dt;while(speckAcc>=1){speckAcc--;speck(bx,by)}
+ if(us>=.97&&!glowed&&moving){glowed=true;logoEl.dispatchEvent(new CustomEvent('kosma-glow'))}if(us<.5)glowed=false;
 
  updPowder(dt);
  R.render(scene,cam);

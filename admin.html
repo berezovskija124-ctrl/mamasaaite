@@ -6,6 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Админ-панель KosmaLee.Beauty</title>
 <meta name="claude:search" content="Админ-панель сайта студии красоты: вход только для владельца по личному токену GitHub с правом записи в репозиторий. Внутри — правка названия и текстов, контактов и графика работы, услуг и цен, вопросов подбора услуги, фото работ, этапов визита и частых вопросов; сохранение коммитом в репозиторий.">
+<link rel="manifest" href="admin-manifest.json"><link rel="icon" type="image/png" href="img/admin-192.png"><link rel="apple-touch-icon" href="img/admin-180.png">
+<meta name="theme-color" content="#1c1a1c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Админка"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -57,6 +59,13 @@ details.help{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;f
       <li>Задайте срок действия, нажмите Generate token и скопируйте токен сюда.</li>
       <li>Никому не передавайте токен. Если потеряли — удалите его там же и создайте новый.</li>
     </ol></details>
+    <details class="help"><summary>Как открывать панель одним касанием</summary><ol>
+      <li>Войдите с отметкой «Запомнить на этом устройстве».</li>
+      <li>iPhone, Safari: кнопка «Поделиться» → «На экран „Домой“».</li>
+      <li>Android, Chrome: меню ⋮ → «Добавить на главный экран» или «Установить приложение».</li>
+      <li>Компьютер: добавьте страницу в закладки; в Chrome можно нажать значок установки в адресной строке.</li>
+      <li>На экране появится значок «Админка» с золотой буквой К — панель будет открываться сразу, без ввода токена.</li>
+    </ol></details>
   </form>
 </section>
 
@@ -64,6 +73,7 @@ details.help{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;f
 .app{min-height:100vh;display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto 1fr}
 .ah{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px max(3vw,16px);background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .ah .who{color:var(--mute);font-size:14px;margin-right:auto}
+.tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 .tabs{padding:20px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:76px;align-self:start}
 .tab{all:unset;cursor:pointer;padding:12px 14px;border-radius:10px;font-weight:700;color:var(--mute)}.tab:hover{background:#fff8}.tab[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:inset 3px 0 0 var(--gold)}.tab:focus-visible{outline:2px solid var(--gold)}
 .main{padding:24px max(3vw,16px) 120px;max-width:980px}
@@ -82,6 +92,7 @@ details.help{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;f
 .warn{background:#fff4e5;border:1px solid #f0c98a;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
 .savebar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(3vw,16px);background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 30px #1c1a1c10}
 .savebar .st{margin-right:auto;font-weight:700;font-size:15px}.st.ok{color:var(--ok)}.st.err{color:var(--err)}.st.dirty{color:var(--gold)}
+@media(max-width:600px){.ah{padding:10px 14px;gap:8px}.ah .who{display:none}.ah .brand{margin-right:auto;font-size:17px}.main{padding:18px 14px 150px}.main h2{font-size:26px}.box{padding:14px}.savebar{gap:8px;padding:10px 14px}.savebar .st{flex-basis:100%;font-size:14px}.savebar .btn{flex:1;padding:0 10px}}
 @media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.tabs{flex-direction:row;overflow-x:auto;position:static;padding:10px 12px}.tab{white-space:nowrap}.tab[aria-selected=true]{box-shadow:inset 0 -3px 0 var(--gold)}.ph{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="app" id="app" hidden>
@@ -162,7 +173,7 @@ const R={
  main:()=>`<h2>Основное</h2><p class="hint">Название студии и тексты в шапке сайта.</p><div class="grid">${F('studio.name','Название')}${F('studio.nameAccent','Вторая часть названия (выделяется золотом)')}${F('studio.kicker','Строка над названием',{wide:1})}${F('studio.tagline','Описание под названием',{wide:1,area:1})}${F('servicesNote','Пояснение к ценам в разделе «Услуги и цены»',{wide:1,area:1})}</div>`,
  contacts:()=>{const s=data.studio.schedule;return`<h2>Контакты и график</h2><p class="hint">Всё это показывается в разделе «Запись и контакты» и в шапке сайта.</p>
   <div class="box"><div class="grid">${F('studio.phone','Телефон для записи',{ph:'+7 (921) 260-58-28'})}${F('studio.whatsapp','WhatsApp — номер только цифрами',{ph:'79212605828',hint:'Пусто — кнопка WhatsApp скрыта.',nospell:1})}${F('studio.telegram','Ссылка на Telegram',{ph:'https://t.me/ваш_логин',hint:'Вида https://t.me/логин или https://t.me/+79…; пусто — кнопка скрыта.',nospell:1})}${F('studio.city','Город')}${F('studio.address','Адрес')}${F('studio.mapUrl','Ссылка на Яндекс Карты',{nospell:1})}${F('studio.bookingNote','Как записаться — текст в разделе записи',{wide:1,area:1})}</div></div>
-  <p class="sec">График работы</p>${s.length?'':'<div class="warn">График пока не заполнен — на сайте этот блок скрыт. Добавьте строки, например «Пн–Пт» и «10:00–20:00».</div>'}
+  <p class="sec">График работы</p>${s.length?'':'<div class="warn">График пока не заполнен — на сайте вместо него написано «Время работы уточняйте по телефону». Добавьте строки, например «Пн–Пт» и «10:00–20:00».</div>'}
   ${s.map((r,i)=>`<div class="box"><div class="bh"><b>Строка ${i+1}</b>${T('studio.schedule',i,s.length)}</div><div class="grid">${F(`studio.schedule.${i}.days`,'Дни',{ph:'Пн–Пт'})}${F(`studio.schedule.${i}.hours`,'Часы',{ph:'10:00–20:00'})}</div></div>`).join('')}${ADD('studio.schedule','sched','Добавить строку графика')}`},
  services:()=>`<h2>Услуги и цены</h2><p class="hint">Разделы и услуги в том порядке, как они идут на сайте. «Подзаголовок» объединяет соседние услуги в группу, например «Сложное окрашивание — от 3 500 ₽».</p>
   ${data.services.map((c,ci)=>`<div class="box"><div class="bh"><b>${esc(c.title||'Раздел')}</b>${T('services',ci,data.services.length)}</div><div class="grid">${F(`services.${ci}.title`,'Название раздела')}${F(`services.${ci}.subtitle`,'Пояснение под названием')}</div>
